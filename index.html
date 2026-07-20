@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIXEL ARCADE — Retro Game Zone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient background layers -->
+  <div class="ambience">
+    <div class="neon-orb orb-1"></div>
+    <div class="neon-orb orb-2"></div>
+    <div class="neon-orb orb-3"></div>
+    <div class="neon-orb orb-4"></div>
+    <div class="light-beam beam-1"></div>
+    <div class="light-beam beam-2"></div>
+    <div class="light-beam beam-3"></div>
+    <div class="floor-glow"></div>
+  </div>
+  <div class="particles" id="particles"></div>
+  <div class="crt-overlay"></div>
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+
+  <header class="site-header">
+    <div class="header-neon-frame">
+      <div class="neon-tube top"></div>
+      <div class="logo">
+        <span class="logo-pixel">◆</span>
+        <h1><span class="title-letter">P</span><span class="title-letter">I</span><span class="title-letter">X</span><span class="title-letter">E</span><span class="title-letter">L</span> <span class="title-letter alt">A</span><span class="title-letter alt">R</span><span class="title-letter alt">C</span><span class="title-letter alt">A</span><span class="title-letter alt">D</span><span class="title-letter alt">E</span></h1>
+        <span class="logo-pixel">◆</span>
+      </div>
+      <p class="tagline"><span class="blink-text">▶</span> INSERT COIN TO PLAY <span class="blink-text">◀</span></p>
+      <div class="coin-counter">
+        <span class="coin-icon">⬤</span>
+        <span id="coins">99</span> CREDITS
+        <span class="coin-flash"></span>
+      </div>
+      <div class="neon-tube bottom"></div>
+    </div>
+  </header>
+
+  <nav class="game-nav">
+    <div class="nav-glow"></div>
+    <button class="nav-btn active" data-view="lobby"><span class="btn-glow"></span>LOBBY</button>
+    <button class="nav-btn" data-view="snake"><span class="btn-glow"></span>SNAKE</button>
+    <button class="nav-btn" data-view="breakout"><span class="btn-glow"></span>BREAKOUT</button>
+    <button class="nav-btn" data-view="scores"><span class="btn-glow"></span>SCORES</button>
+  </nav>
+
+  <main>
+    <!-- Lobby -->
+    <section id="lobby" class="view active">
+      <div class="marquee">
+        <div class="marquee-glow"></div>
+        <div class="marquee-track">
+          <span>★ WELCOME TO PIXEL ARCADE ★ CLASSIC GAMES REBORN ★ HIGH SCORES AWAIT ★ PRESS START ★ FREE PLAY ★</span>
+          <span>★ WELCOME TO PIXEL ARCADE ★ CLASSIC GAMES REBORN ★ HIGH SCORES AWAIT ★ PRESS START ★ FREE PLAY ★</span>
+        </div>
+      </div>
+
+      <div class="lobby-title">
+        <h2>SELECT YOUR GAME</h2>
+        <div class="title-underline"></div>
+      </div>
+
+      <div class="cabinet-grid">
+        <article class="cabinet cabinet--snake" data-game="snake">
+          <div class="cabinet-aura"></div>
+          <div class="cabinet-neon-ring"></div>
+          <div class="cabinet-header">
+            <canvas class="portrait" id="portrait-snake" width="64" height="64"></canvas>
+            <div class="cabinet-badge hot">HOT</div>
+          </div>
+          <div class="cabinet-screen">
+            <div class="screen-glare"></div>
+            <canvas id="preview-snake" width="160" height="120"></canvas>
+          </div>
+          <div class="cabinet-body">
+            <h2>SNAKE</h2>
+            <p>Eat dots. Grow long. Don't crash.</p>
+            <div class="cabinet-lights">
+              <span></span><span></span><span></span>
+            </div>
+            <button class="play-btn">▶ PLAY</button>
+          </div>
+        </article>
+
+        <article class="cabinet cabinet--breakout" data-game="breakout">
+          <div class="cabinet-aura"></div>
+          <div class="cabinet-neon-ring"></div>
+          <div class="cabinet-header">
+            <canvas class="portrait" id="portrait-breakout" width="64" height="64"></canvas>
+            <div class="cabinet-badge new">NEW</div>
+          </div>
+          <div class="cabinet-screen">
+            <div class="screen-glare"></div>
+            <canvas id="preview-breakout" width="160" height="120"></canvas>
+          </div>
+          <div class="cabinet-body">
+            <h2>BREAKOUT</h2>
+            <p>Smash bricks. Save the ball.</p>
+            <div class="cabinet-lights">
+              <span></span><span></span><span></span>
+            </div>
+            <button class="play-btn">▶ PLAY</button>
+          </div>
+        </article>
+
+        <article class="cabinet cabinet--invaders coming-soon">
+          <div class="cabinet-aura"></div>
+          <div class="cabinet-neon-ring"></div>
+          <div class="cabinet-header">
+            <canvas class="portrait" id="portrait-invaders" width="64" height="64"></canvas>
+            <div class="cabinet-badge locked">SOON</div>
+          </div>
+          <div class="cabinet-screen">
+            <div class="screen-glare"></div>
+            <div class="coming-soon-text">???</div>
+          </div>
+          <div class="cabinet-body">
+            <h2>INVADERS</h2>
+            <p>Defend Earth. Blast aliens.</p>
+            <div class="cabinet-lights">
+              <span></span><span></span><span></span>
+            </div>
+            <button class="play-btn" disabled>🔒 LOCKED</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="controls-hint">
+        <div class="hint-glow"></div>
+        <p>⌨ ARROW KEYS / WASD TO MOVE · SPACE TO START / PAUSE · CLICK CABINETS TO PLAY</p>
+      </div>
+    </section>
+
+    <!-- Snake Game -->
+    <section id="snake" class="view">
+      <div class="game-frame game-frame--snake">
+        <div class="frame-glow"></div>
+        <div class="frame-header">
+          <canvas class="game-portrait" id="game-portrait-snake" width="32" height="32"></canvas>
+          <span>SCORE: <strong id="snake-score">0</strong></span>
+          <span>BEST: <strong id="snake-best">0</strong></span>
+        </div>
+        <canvas id="snake-canvas" width="400" height="400"></canvas>
+        <div class="frame-footer">
+          <button id="snake-start" class="arcade-btn">START</button>
+          <button id="snake-pause" class="arcade-btn">PAUSE</button>
+          <button class="arcade-btn back-btn" data-view="lobby">EXIT</button>
+        </div>
+        <p class="game-status" id="snake-status">PRESS START OR SPACE</p>
+      </div>
+    </section>
+
+    <!-- Breakout Game -->
+    <section id="breakout" class="view">
+      <div class="game-frame game-frame--breakout">
+        <div class="frame-glow"></div>
+        <div class="frame-header">
+          <canvas class="game-portrait" id="game-portrait-breakout" width="32" height="32"></canvas>
+          <span>SCORE: <strong id="breakout-score">0</strong></span>
+          <span>LIVES: <strong id="breakout-lives">3</strong></span>
+          <span>BEST: <strong id="breakout-best">0</strong></span>
+        </div>
+        <canvas id="breakout-canvas" width="480" height="360"></canvas>
+        <div class="frame-footer">
+          <button id="breakout-start" class="arcade-btn">START</button>
+          <button id="breakout-pause" class="arcade-btn">PAUSE</button>
+          <button class="arcade-btn back-btn" data-view="lobby">EXIT</button>
+        </div>
+        <p class="game-status" id="breakout-status">PRESS START OR SPACE</p>
+      </div>
+    </section>
+
+    <!-- High Scores -->
+    <section id="scores" class="view">
+      <div class="scoreboard">
+        <div class="scoreboard-glow"></div>
+        <h2>★ HIGH SCORES ★</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>GAME</th>
+              <th>PLAYER</th>
+              <th>SCORE</th>
+            </tr>
+          </thead>
+          <tbody id="score-table">
+          </tbody>
+        </table>
+        <button class="arcade-btn back-btn" data-view="lobby">BACK</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 1985–2026 PIXEL ARCADE · ALL RIGHTS RESERVED</p>
+    <button id="mute-btn" class="mute-btn" aria-label="Toggle sound">🔊</button>
+  </footer>
+
+  <script src="games/portraits.js"></script>
+  <script src="games/snake.js"></script>
+  <script src="games/breakout.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
